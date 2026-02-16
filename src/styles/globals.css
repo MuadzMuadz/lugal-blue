@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #001a2c;
+  --midnight: #001a2c;
+  --soft-grey: #f5f5f5;
+}
+
+@layer base {
+  body {
+    @apply bg-white text-midnight antialiased;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-serif);
+    @apply font-bold;
+  }
+}
+
+.museum-frame {
+  @apply border border-midnight/10 p-4 relative bg-white;
+}
+
+.museum-annotation {
+  @apply text-[10px] uppercase tracking-widest text-midnight/40 absolute -bottom-6 left-0;
+}
+
+/* Custom Tilde Animation */
+.tilde-float {
+  display: inline-block;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
